@@ -5409,3 +5409,5 @@ timestamp,city,temp_c,humidity_pct,pressure_hpa,wind_speed,description
 30/11/2026 00:25,Hamburg,0.83,89,1025,2.57,overcast clouds
 30/11/2026 09:56,London,11.15,91,1023,5.4,broken clouds
 30/11/2026 09:56,Hamburg,2.9,99,1028,2.57,mist
+30/11/2026 23:27,London,10.94,91,1019,6,light rain
+30/11/2026 23:27,Hamburg,3.75,98,1027,4.12,mist
