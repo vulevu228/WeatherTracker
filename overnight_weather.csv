@@ -5423,3 +5423,5 @@ timestamp,city,temp_c,humidity_pct,pressure_hpa,wind_speed,description
 02/12/2026 20:05,Hamburg,6.83,94,1027,3.6,drizzle
 03/12/2026 03:05,London,8.76,95,1030,4.02,drizzle rain
 03/12/2026 03:05,Hamburg,6.48,99,1031,2.06,mist
+03/12/2026 10:05,London,9.69,96,1032,3.6,overcast clouds
+03/12/2026 10:05,Hamburg,5.08,99,1036,1.03,fog
