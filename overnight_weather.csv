@@ -5437,3 +5437,5 @@ timestamp,city,temp_c,humidity_pct,pressure_hpa,wind_speed,description
 04/12/2026 16:05,Hamburg,1.37,99,1041,2.06,fog
 04/12/2026 18:06,London,10.85,94,1035,1.54,overcast clouds
 04/12/2026 18:06,Hamburg,0.84,99,1040,2.06,fog
+05/12/2026 01:03,London,9.57,94,1035,2.06,overcast clouds
+05/12/2026 01:03,Hamburg,-0.21,99,1040,2.06,mist
