@@ -5483,3 +5483,23 @@ timestamp,city,temp_c,humidity_pct,pressure_hpa,wind_speed,description
 09/12/2026 05:53,Hamburg,4.83,99,1016,4.63,moderate rain
 09/12/2026 08:12,London,10.62,90,1026,4.12,broken clouds
 09/12/2026 08:12,Hamburg,4.95,100,1013,5.66,shower rain
+09/12/2026 09:43,Hamburg,4.98,99,1011,5.14,overcast clouds
+09/12/2026 09:43,Berlin,3.98,97,1015,5.66,light intensity drizzle rain
+09/12/2026 09:43,Munich,0.99,92,1027,2.9,light snow
+09/12/2026 09:43,London,10.83,91,1026,4.63,scattered clouds
+09/12/2026 09:43,Amsterdam,10.44,97,1019,7.72,broken clouds
+09/12/2026 09:43,Brussels,8,92,1023,5.66,broken clouds
+09/12/2026 09:43,Paris,8.53,95,1028,4.12,overcast clouds
+09/12/2026 09:43,Copenhagen,3.66,91,1010,5.66,moderate rain
+09/12/2026 09:43,Stockholm,-2.27,91,1011,0,clear sky
+09/12/2026 09:43,Oslo,-1.11,92,1008,0.97,overcast clouds
+09/12/2026 09:43,Helsinki,-2.88,84,1010,3.6,few clouds
+09/12/2026 09:43,Warsaw,0.5,90,1015,6.69,broken clouds
+09/12/2026 09:43,Vienna,3,90,1023,3.6,broken clouds
+09/12/2026 09:43,Madrid,5.65,64,1032,1.03,clear sky
+09/12/2026 09:43,Rome,7.7,76,1025,1.54,clear sky
+09/12/2026 09:43,Istanbul,8.17,74,1020,3.6,broken clouds
+09/12/2026 09:43,New York,4.35,71,1019,3.6,clear sky
+09/12/2026 09:43,Tokyo,10.23,92,1019,8.23,moderate rain
+09/12/2026 09:43,Sydney,20.86,67,1007,5.14,scattered clouds
+09/12/2026 09:43,Cape Town,29.26,50,1011,6.26,clear sky
