@@ -1,6 +1,7 @@
 .env
 *.csv
 !overnight_weather.csv
+!data/history_daily.csv
 venv/
 env/
 __pycache__/

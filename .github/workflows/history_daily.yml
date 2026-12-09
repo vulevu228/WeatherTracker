@@ -1,0 +1,45 @@
+name: Daily Weather History (ERA5)
+
+on:
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+
+# same group as the hourly logger: the two never push at the same time
+concurrency:
+  group: weather-logger
+  cancel-in-progress: false
+
+jobs:
+  history_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: pip install requests pandas
+
+      - name: Add new days
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -u history_daily.py
+
+      - name: Commit and Push
+        run: |
+          git config --global user.name "GitHub Bot"
+          git config --global user.email "bot@github.com"
+          git add data/history_daily.csv
+          git commit -m "update history" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --no-rebase -X ours origin main && git push origin main && exit 0
+            echo "Push attempt $i failed, retrying..."
+            sleep $((RANDOM % 10 + 5))
+          done
+          echo "::error::could not push after 5 attempts"
+          exit 1
