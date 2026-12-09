@@ -1,0 +1,5 @@
+relationship f082c8bb-f0ca-4c7c-917a-22a9a7d32c33
+	joinOnDateBehavior: datePartOnly
+	fromColumn: history.date
+	toColumn: LocalDateTable_6bc710e1-a99b-4df9-8e80-26ab11509e9d.Date
+

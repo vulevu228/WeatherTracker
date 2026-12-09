@@ -6,7 +6,7 @@
     "y": 60,
     "z": 2,
     "height": 30,
-    "width": 1200,
+    "width": 1888,
     "tabOrder": 2
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ongoing project — an hourly GitHub Actions pipeline polls both cities and appends to the dataset automatically; the numbers below grow every day.",
+                    "value": "Hourly GitHub Actions pipeline, 20 cities. London + Hamburg: live OpenWeather readings since 10 May 2026. Other 18 cities: live since 9 Dec 2026, earlier hours backfilled from Open-Meteo (column \"source\").",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

@@ -47,6 +47,61 @@ table _Measures
 		displayFolder: 2. KPI card text
 		lineageTag: c3333333-3333-4333-8333-33333333333a
 
+	measure 'Latest Year' = CALCULATE(MAX(history[year]), ALL(history))
+		formatString: 0
+		displayFolder: 3. Seasonality
+		lineageTag: a63d5384-ecb9-4b96-a2bb-f46970610bdd
+
+	measure 'Last Full Month' = VAR d = CALCULATE(MAX(history[date]), ALL(history)) RETURN IF(d = EOMONTH(d, 0), MONTH(d), MONTH(d) - 1)
+		formatString: 0
+		displayFolder: 3. Seasonality
+		lineageTag: d4e80541-fcc5-450a-b65b-5b6a00b883f3
+
+	measure 'Temp: 10-year avg (°C)' = VAR ly = [Latest Year] RETURN CALCULATE(AVERAGE(history[temp_mean_c]), history[year] >= ly - 10, history[year] < ly)
+		formatString: 0.0
+		displayFolder: 3. Seasonality
+		lineageTag: d5a22f0a-239d-42a3-9795-e3647db4b3d8
+
+	measure 'Temp: this year (°C)' = VAR ly = [Latest Year] VAR m = MAX(history[month]) RETURN IF(m <= [Last Full Month], CALCULATE(AVERAGE(history[temp_mean_c]), history[year] = ly))
+		formatString: 0.0
+		displayFolder: 3. Seasonality
+		lineageTag: 4722fcbb-c6dd-457d-9679-7538d31f6079
+
+	measure 'Rain: 10-year avg (mm/month)' = VAR ly = [Latest Year] RETURN DIVIDE(CALCULATE(SUM(history[precip_mm]), history[year] >= ly - 10, history[year] < ly), 10 * DISTINCTCOUNT(history[city]))
+		formatString: 0
+		displayFolder: 3. Seasonality
+		lineageTag: dce903d4-3d26-4341-addb-44c9547fc4e4
+
+	measure 'Rain: this year (mm/month)' = VAR ly = [Latest Year] VAR m = MAX(history[month]) RETURN IF(m <= [Last Full Month], DIVIDE(CALCULATE(SUM(history[precip_mm]), history[year] = ly), DISTINCTCOUNT(history[city])))
+		formatString: 0
+		displayFolder: 3. Seasonality
+		lineageTag: 32746da3-0c25-4d53-8930-7241ff6abc1b
+
+	measure 'Seasonal swing (°C)' = VAR t = ADDCOLUMNS(VALUES(history[month]), "@v", [Temp: 10-year avg (°C)]) RETURN MAXX(t, [@v]) - MINX(t, [@v])
+		formatString: 0.0
+		displayFolder: 3. Seasonality
+		lineageTag: 40baa223-5287-48fd-b453-e6f3d2c675c1
+
+	measure 'KPI Warmest Month' = IF(NOT HASONEVALUE(history[city]), "Pick one city", VAR t = ADDCOLUMNS(VALUES(history[month]), "@v", [Temp: 10-year avg (°C)]) VAR mx = MAXX(t, [@v]) VAR m = MAXX(FILTER(t, [@v] = mx), history[month]) RETURN FORMAT(DATE(2000, m, 1), "MMMM") & " · " & FORMAT(mx, "0.0") & " °C")
+		displayFolder: 4. Seasonality card text
+		lineageTag: b605e0f6-a14d-4aae-baf2-4d7748f1ee01
+
+	measure 'KPI Coldest Month' = IF(NOT HASONEVALUE(history[city]), "Pick one city", VAR t = ADDCOLUMNS(VALUES(history[month]), "@v", [Temp: 10-year avg (°C)]) VAR mn = MINX(t, [@v]) VAR m = MAXX(FILTER(t, [@v] = mn), history[month]) RETURN FORMAT(DATE(2000, m, 1), "MMMM") & " · " & FORMAT(mn, "0.0") & " °C")
+		displayFolder: 4. Seasonality card text
+		lineageTag: cf5b13cf-4d7e-433c-a1b6-0d953e93d781
+
+	measure 'KPI Swing' = IF(NOT HASONEVALUE(history[city]), "Pick one city", FORMAT([Seasonal swing (°C)], "0.0") & " °C")
+		displayFolder: 4. Seasonality card text
+		lineageTag: cbe6387b-9968-48af-9003-f1e6393c8fd2
+
+	measure 'KPI This Year vs Avg' = IF(NOT HASONEVALUE(history[city]), "Pick one city", VAR ly = [Latest Year] VAR lfm = [Last Full Month] VAR t = ADDCOLUMNS(FILTER(VALUES(history[month]), history[month] <= lfm), "@d", CALCULATE(AVERAGE(history[temp_mean_c]), history[year] = ly) - [Temp: 10-year avg (°C)]) RETURN FORMAT(AVERAGEX(t, [@d]), "+0.0;-0.0;0.0") & " °C (Jan–" & FORMAT(DATE(ly, lfm, 1), "MMM yyyy") & ")")
+		displayFolder: 4. Seasonality card text
+		lineageTag: 193c2bd8-fbf7-4bf8-b452-4268a394026d
+
+	measure 'KPI Coverage' = FORMAT(COUNTROWS(ALL(history)), "#,##0") & " city-days · " & FORMAT(CALCULATE(MIN(history[date]), ALL(history)), "d MMM yyyy") & " – " & FORMAT(CALCULATE(MAX(history[date]), ALL(history)), "d MMM yyyy")
+		displayFolder: 4. Seasonality card text
+		lineageTag: b7ab24b7-a554-4d80-b36a-32cf9f8e1960
+
 	column Value
 		lineageTag: 0d366f25-c203-45e4-9938-cd69f1bec627
 		isNameInferred

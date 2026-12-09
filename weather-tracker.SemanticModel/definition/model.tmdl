@@ -9,10 +9,13 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["weather"]
+annotation PBI_QueryOrder = ["weather","history"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table weather
+ref table history
 ref table _Measures
+ref table DateTableTemplate_faa04f0a-c4e4-4f6e-8235-f656dbe2b70c
+ref table LocalDateTable_6bc710e1-a99b-4df9-8e80-26ab11509e9d
 

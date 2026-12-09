@@ -64,14 +64,24 @@ table weather
 
 		annotation SummarizationSetBy = Automatic
 
+	column source
+		dataType: string
+		lineageTag: 44a2a3b3-e600-45ab-a328-3384c2880bcd
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
 	partition weather = m
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\Users\emira\Projects\GitHub-Projects\weather-tracker\overnight_weather.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-				  #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				  Load = (path as text, label as text) => Table.AddColumn(Table.PromoteHeaders(Csv.Document(File.Contents(path), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]), [PromoteAllScalars=true]), "source", each label, type text),
+				  #"Promoted Headers" = Table.Combine({
+				      Load("V:\Projects\GitHub-Projects\weather-tracker\overnight_weather.csv", "OpenWeather live"),
+				      Load("V:\Projects\GitHub-Projects\weather-tracker\data\hourly_backfill.csv", "Open-Meteo backfill")}),
 				  #"Removed Blank Rows" = Table.SelectRows(#"Promoted Headers", each [city] <> null and [city] <> ""),
-				  #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows", {{"timestamp", type text}, {"city", type text}, {"temp_c", type number}, {"humidity_pct", Int64.Type}, {"pressure_hpa", Int64.Type}, {"wind_speed", type number}, {"description", type text}}),
+				  #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows", {{"timestamp", type text}, {"city", type text}, {"temp_c", type number}, {"humidity_pct", Int64.Type}, {"pressure_hpa", Int64.Type}, {"wind_speed", type number}, {"description", type text}, {"source", type text}}),
 				  #"Parsed Timestamp" = Table.TransformColumns(#"Changed Type", {{"timestamp", each
 				      let
 				          parts = Text.Split(_, " "),

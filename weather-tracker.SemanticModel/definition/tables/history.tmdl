@@ -1,0 +1,185 @@
+table history
+	lineageTag: a6663b8f-2458-402e-99fa-998abd88a86f
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: bae34650-7b75-48a6-b166-bf3361d6a01c
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: f082c8bb-f0ca-4c7c-917a-22a9a7d32c33
+			defaultHierarchy: LocalDateTable_6bc710e1-a99b-4df9-8e80-26ab11509e9d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column city
+		dataType: string
+		lineageTag: 0d5e4aae-1816-4ecc-a3e0-5c15f5c474a4
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: c03eecf5-7aa8-492f-9b8c-a4bbac20969a
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column lat
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9e8e9792-4ec4-4771-88a2-ad359c55c01c
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = User
+
+	column lon
+		dataType: double
+		formatString: 0.00
+		lineageTag: a14a95e7-963c-49dc-bcdb-31fe49541977
+		summarizeBy: none
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = User
+
+	column temp_mean_c
+		dataType: double
+		formatString: 0.0
+		lineageTag: e362c823-c5f8-45d0-826c-91823838bafd
+		summarizeBy: none
+		sourceColumn: temp_mean_c
+
+		annotation SummarizationSetBy = User
+
+	column temp_max_c
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2eea8625-14f9-4a93-a0c7-7a8c2be3dbbe
+		summarizeBy: none
+		sourceColumn: temp_max_c
+
+		annotation SummarizationSetBy = User
+
+	column temp_min_c
+		dataType: double
+		formatString: 0.0
+		lineageTag: 79b1d47e-a639-4a6e-bf48-caf54c4ab347
+		summarizeBy: none
+		sourceColumn: temp_min_c
+
+		annotation SummarizationSetBy = User
+
+	column precip_mm
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8c89bf14-778a-4192-b9fc-1edaf42be803
+		summarizeBy: none
+		sourceColumn: precip_mm
+
+		annotation SummarizationSetBy = User
+
+	column humidity_mean_pct
+		dataType: double
+		formatString: 0
+		lineageTag: 5e9f2c82-c7a4-45ea-a346-ec2c4e43848e
+		summarizeBy: none
+		sourceColumn: humidity_mean_pct
+
+		annotation SummarizationSetBy = User
+
+	column pressure_msl_hpa
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7bb56e09-bcbe-4479-b67f-f577368bb9d6
+		summarizeBy: none
+		sourceColumn: pressure_msl_hpa
+
+		annotation SummarizationSetBy = User
+
+	column wind_mean_ms
+		dataType: double
+		formatString: 0.0
+		lineageTag: 68ecfe35-269d-4d6d-acee-94fe69a9c15d
+		summarizeBy: none
+		sourceColumn: wind_mean_ms
+
+		annotation SummarizationSetBy = User
+
+	column wind_max_ms
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0db2761c-ce58-423b-a296-ad9227cc2cb9
+		summarizeBy: none
+		sourceColumn: wind_max_ms
+
+		annotation SummarizationSetBy = User
+
+	column sunshine_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: d71f5957-12b6-4f49-a225-ab6fff4ec911
+		summarizeBy: none
+		sourceColumn: sunshine_h
+
+		annotation SummarizationSetBy = User
+
+	column weather_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d83b2f7-0b2e-4bc5-a78f-bfb70829de7b
+		summarizeBy: none
+		sourceColumn: weather_code
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 02f9d966-6b0c-4f80-931e-29a6211f417b
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: ec8c659a-9652-4ec0-85aa-f54807c77226
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: c01d736c-fbb6-4799-94d4-e035aa9868aa
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		annotation SummarizationSetBy = User
+
+	partition history = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("V:\Projects\GitHub-Projects\weather-tracker\data\history_daily.csv"), [Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				  #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				  #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"date", type date}, {"city", type text}, {"country", type text}, {"lat", type number}, {"lon", type number}, {"temp_mean_c", type number}, {"temp_max_c", type number}, {"temp_min_c", type number}, {"precip_mm", type number}, {"humidity_mean_pct", type number}, {"pressure_msl_hpa", type number}, {"wind_mean_ms", type number}, {"wind_max_ms", type number}, {"sunshine_h", type number}, {"weather_code", Int64.Type}}, "en-US"),
+				  #"Added Year" = Table.AddColumn(#"Changed Type", "year", each Date.Year([date]), Int64.Type),
+				  #"Added Month" = Table.AddColumn(#"Added Year", "month", each Date.Month([date]), Int64.Type),
+				  #"Added Month Name" = Table.AddColumn(#"Added Month", "month_name", each Date.ToText([date], "MMM", "en-GB"), type text)
+				in
+				  #"Added Month Name"
+
+	annotation PBI_ResultType = Table
+

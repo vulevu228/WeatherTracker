@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "v8col",
   "position": {
-    "x": 16,
+    "x": 272,
     "y": 700,
     "z": 8,
     "height": 360,
-    "width": 1888,
+    "width": 1632,
     "tabOrder": 8
   },
   "visual": {
@@ -295,6 +295,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
