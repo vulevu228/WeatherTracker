@@ -6361,3 +6361,23 @@ timestamp,city,temp_c,humidity_pct,pressure_hpa,wind_speed,description
 18/12/2026 13:05,Tokyo,12.15,48,1022,4.63,clear sky
 18/12/2026 13:05,Sydney,18.92,83,1024,6.17,light intensity shower rain
 18/12/2026 13:05,Cape Town,22.75,73,1011,6.26,clear sky
+18/12/2026 13:59,Hamburg,7.89,85,1003,4.12,light rain
+18/12/2026 13:59,Berlin,4.55,91,1006,3.6,clear sky
+18/12/2026 13:59,Munich,5.22,92,1004,3.58,scattered clouds
+18/12/2026 13:59,London,10.36,88,992,4,broken clouds
+18/12/2026 13:59,Amsterdam,10.82,89,997,5.66,scattered clouds
+18/12/2026 13:59,Brussels,10.8,85,998,5.66,scattered clouds
+18/12/2026 13:59,Paris,10.23,85,998,6.69,overcast clouds
+18/12/2026 13:59,Copenhagen,6.01,98,1006,8.23,broken clouds
+18/12/2026 13:59,Stockholm,3.65,91,1013,3.09,broken clouds
+18/12/2026 13:59,Oslo,3.24,93,1006,4.2,overcast clouds
+18/12/2026 13:59,Helsinki,0.33,99,1015,1.79,light intensity drizzle
+18/12/2026 13:59,Warsaw,1.87,96,1013,3.6,mist
+18/12/2026 13:59,Vienna,7.77,88,1008,11.83,few clouds
+18/12/2026 13:59,Madrid,10.14,90,1011,6.69,mist
+18/12/2026 13:59,Rome,16.38,77,1016,6.17,scattered clouds
+18/12/2026 13:59,Istanbul,12.02,72,1025,1.03,clear sky
+18/12/2026 13:59,New York,3.8,71,1016,2.68,clear sky
+18/12/2026 13:59,Tokyo,12,48,1022,2.06,broken clouds
+18/12/2026 13:59,Sydney,18.96,84,1023,5.66,light intensity shower rain
+18/12/2026 13:59,Cape Town,22.13,76,1011,7.2,clear sky
