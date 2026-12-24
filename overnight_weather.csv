@@ -7055,3 +7055,23 @@ timestamp,city,temp_c,humidity_pct,pressure_hpa,wind_speed,description
 24/12/2026 11:39,Tokyo,10.86,64,1021,0.45,broken clouds
 24/12/2026 11:39,Sydney,15.22,87,1012,11.32,moderate rain
 24/12/2026 11:39,Cape Town,28.12,30,1018,7.2,clear sky
+24/12/2026 18:05,Hamburg,7.59,96,1015,2.06,clear sky
+24/12/2026 18:05,Berlin,7.91,92,1015,5.66,broken clouds
+24/12/2026 18:05,Munich,5.89,87,1024,6.26,moderate rain
+24/12/2026 18:05,London,13.46,90,1020,5.66,overcast clouds
+24/12/2026 18:05,Amsterdam,10.7,94,1018,8.23,drizzle rain
+24/12/2026 18:05,Brussels,9.91,90,1022,7.2,light intensity drizzle rain
+24/12/2026 18:05,Paris,8.78,90,1027,5.66,clear sky
+24/12/2026 18:05,Copenhagen,6.06,98,1013,1.03,broken clouds
+24/12/2026 18:05,Stockholm,4.96,98,1014,2.57,overcast clouds
+24/12/2026 18:05,Oslo,2.58,82,1012,1.01,overcast clouds
+24/12/2026 18:05,Helsinki,3.87,94,1017,5.36,broken clouds
+24/12/2026 18:05,Warsaw,3.74,96,1010,4.12,broken clouds
+24/12/2026 18:05,Vienna,7.66,84,1018,9.83,few clouds
+24/12/2026 18:05,Madrid,9.35,71,1033,3.611,clear sky
+24/12/2026 18:05,Rome,9.91,69,1021,2.06,clear sky
+24/12/2026 18:05,Istanbul,9.97,86,1015,6.69,broken clouds
+24/12/2026 18:05,New York,16.58,96,1004,7.72,heavy intensity rain
+24/12/2026 18:05,Tokyo,8.97,66,1020,3.09,broken clouds
+24/12/2026 18:05,Sydney,14.86,94,1009,14.92,moderate rain
+24/12/2026 18:05,Cape Town,23.37,52,1014,3.58,clear sky
