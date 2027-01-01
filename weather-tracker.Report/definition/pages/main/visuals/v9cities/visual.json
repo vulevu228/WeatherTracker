@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "v9cities",
   "position": {
     "x": 16,
@@ -42,13 +42,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Basic'"
-                }
-              }
-            },
-            "isInvertedSelectionMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -113,6 +106,13 @@
                           [
                             {
                               "Literal": {
+                                "Value": "'Hamburg'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
                                 "Value": "'London'"
                               }
                             }
@@ -120,7 +120,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Hamburg'"
+                                "Value": "'Helsinki'"
                               }
                             }
                           ]
