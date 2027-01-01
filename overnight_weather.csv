@@ -7955,3 +7955,23 @@ timestamp,city,temp_c,humidity_pct,pressure_hpa,wind_speed,description
 01/01/2027 18:05,Tokyo,1.15,50,1008,5.14,clear sky
 01/01/2027 18:05,Sydney,17.09,80,1021,4.63,overcast clouds
 01/01/2027 18:05,Cape Town,19.22,72,1018,12.35,clear sky
+01/01/2027 18:55,Hamburg,3.87,78,982,5.14,light rain
+01/01/2027 18:55,Berlin,3.77,80,986,6.69,light rain
+01/01/2027 18:55,Munich,5.86,58,987,2.74,overcast clouds
+01/01/2027 18:55,London,2.36,90,990,2.24,clear sky
+01/01/2027 18:55,Amsterdam,3.06,96,979,5.81,broken clouds
+01/01/2027 18:55,Brussels,2.57,91,979,7.2,light rain
+01/01/2027 18:55,Paris,5.64,86,990,13.38,light intensity drizzle
+01/01/2027 18:55,Copenhagen,3.94,89,987,5.14,broken clouds
+01/01/2027 18:55,Stockholm,1.17,92,987,3.09,broken clouds
+01/01/2027 18:55,Oslo,-0.05,85,985,2.94,light snow
+01/01/2027 18:55,Helsinki,3.53,91,992,9.83,broken clouds
+01/01/2027 18:55,Warsaw,3.37,83,999,4.12,clear sky
+01/01/2027 18:55,Vienna,5.41,77,995,9.83,overcast clouds
+01/01/2027 18:55,Madrid,6.94,76,1021,7.2,few clouds
+01/01/2027 18:55,Rome,10.44,71,1013,3.09,clear sky
+01/01/2027 18:55,Istanbul,13.31,77,1016,7.2,clear sky
+01/01/2027 18:55,New York,6.94,47,1022,3.09,broken clouds
+01/01/2027 18:55,Tokyo,2.11,49,1008,0.51,clear sky
+01/01/2027 18:55,Sydney,17.28,81,1022,4.12,scattered clouds
+01/01/2027 18:55,Cape Town,18.63,72,1018,11.32,clear sky
